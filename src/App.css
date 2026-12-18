@@ -889,3 +889,77 @@ footer {
   color: var(--muted);
   font-size: 10px;
 }
+
+/* Warm Studio Theme (Teal + Cream + Terracotta) */
+:root {
+  --studio-teal: #0f766e;
+  --studio-teal-dark: #115e59;
+  --studio-cream: #fdf6ec;
+  --studio-surface: #fffdf9;
+  --studio-accent: #c2410c;
+  --studio-border: #e5ddd3;
+}
+
+.app-layout:not(.dark) {
+  background: linear-gradient(135deg, #fdf6ec 0%, #f5ebe0 55%, #e6f2ef 100%);
+}
+
+.app-layout:not(.dark) .sidebar {
+  background: linear-gradient(180deg, #0f766e 0%, #115e59 100%);
+  color: #ffffff;
+  border-right: none;
+}
+
+.app-layout:not(.dark) .brand {
+  color: #ffffff;
+}
+
+.app-layout:not(.dark) .brand-icon {
+  background: #fef3c7;
+  color: #0f766e;
+  font-weight: 800;
+}
+
+.app-layout:not(.dark) .menu-label {
+  color: rgba(254, 243, 199, 0.78);
+}
+
+.app-layout:not(.dark) .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  border-radius: 10px;
+}
+
+.app-layout:not(.dark) .nav-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.app-layout:not(.dark) .nav-link.active {
+  background: #fef3c7;
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.app-layout:not(.dark) .help-box {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.app-layout:not(.dark) .help-box p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.app-layout:not(.dark) .user-profile {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.app-layout:not(.dark) .user-profile .avatar {
+  background: #fef3c7;
+  color: #0f766e;
+}
+
+.app-layout:not(.dark) .user-profile p {
+  color: rgba(255, 255, 255, 0.78);
+}

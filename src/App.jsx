@@ -708,6 +708,24 @@ if (!session) {
             <div className="avatar">{(profile.name || "S").charAt(0).toUpperCase()}</div>
             <div><strong>{profile.name || "Student"}</strong><p>{profile.education}</p></div>
           </div>
+          <button
+  type="button"
+  onClick={() => supabase.auth.signOut()}
+  style={{
+    marginTop: "12px",
+    width: "100%",
+    padding: "10px 14px",
+    borderRadius: "10px",
+    border: "1px solid #fecaca",
+    backgroundColor: "#fef2f2",
+    color: "#dc2626",
+    fontWeight: "600",
+    fontSize: "14px",
+    cursor: "pointer",
+  }}
+>
+  Log Out
+</button>
         </div>
       </aside>
 

@@ -1,6 +1,7 @@
 import { supabase } from "./supabaseClient";
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import Auth from "./Auth";
 
 const initialApps = [
   { id: 1, company: "Google", role: "Software Engineer Intern", status: "Applied", date: "2026-12-16", interviewDate: "", notes: "" },
@@ -25,6 +26,19 @@ function App() {
   );
 
   const [applications, setApplications] = useState([]);
+  const [session, setSession] = useState(null);
+
+useEffect(() => {
+  supabase.auth.getSession().then(({ data: { session } }) => {
+    setSession(session);
+  });
+
+  const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    setSession(session);
+  });
+
+  return () => subscription.unsubscribe();
+}, []);
 
   useEffect(() => {
     async function loadApplications() {
@@ -655,12 +669,22 @@ function KanbanPage() {
   "My Profile": ProfilePage(),
 };
 
+if (!session) {
+  return <Auth />;
+}
   return (
     <div className={`app-layout ${dark ? "dark" : ""}`}>
       <aside className="sidebar">
         <div className="brand"><span className="brand-icon">C</span> CareerTrack</div>
         <p className="menu-label">WORKSPACE</p>
         <nav>
+          <button
+  className="nav-link"
+  onClick={() => supabase.auth.signOut()}
+  style={{ marginTop: "12px", cursor: "pointer" }}
+>
+  Log Out
+</button>
           {menu.map(item => (
             <button
               key={item.name}
